@@ -54,11 +54,10 @@ SoundIQ/
 Install PostgreSQL, then open a terminal where `psql` is available. From the repository root, run:
 
 ```bash
-createdb -U postgres chinook
-psql -U postgres -d chinook -f data/raw/chinook_postgresql.sql
+psql -U postgres -f data/raw/chinook_postgresql.sql
 ```
 
-If the SQL dump itself creates the database in your environment, follow the instructions at the beginning of that dump instead of creating it twice.
+The supplied dump drops and recreates the `chinook` database, then connects to it. Back up any existing database with that name before running this command, because its contents will be replaced.
 
 ### 2. Run the analysis
 
